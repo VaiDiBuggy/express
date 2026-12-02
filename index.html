@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base href="/express/">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="DiBuggy Express - Reserva oficial e embarque imediato de passeios de buggy.">
+  <meta name="theme-color" content="#2D1B4E">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DiBuggy Express">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>DiBuggy Express</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background-color: #F6F7FB;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    #dibuggy-skeleton {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #F6F7FB;
+      display: flex;
+      justify-content: center;
+      transition: opacity 0.18s ease-out;
+    }
+
+    .sk-container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sk-header {
+      background-color: #2D1B4E;
+      border-radius: 0 0 22px 22px;
+      padding: 16px 18px 18px;
+    }
+
+    .sk-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sk-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 21px;
+      letter-spacing: 0.4px;
+    }
+
+    .sk-badge {
+      background-color: #FF6B00;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .sk-driver-box {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sk-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+    }
+
+    .sk-driver-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sk-line-light {
+      height: 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .sk-body {
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sk-section-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .sk-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sk-card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sk-line-dark {
+      height: 14px;
+      border-radius: 7px;
+      background: #E4E7F0;
+    }
+
+    .sk-btn-placeholder {
+      width: 128px;
+      height: 40px;
+      border-radius: 12px;
+      background: #FFE0C8;
+    }
+
+    @keyframes skPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .pulse {
+      animation: skPulse 1.3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div id="dibuggy-skeleton" aria-hidden="true">
+    <div class="sk-container">
+      <div class="sk-header">
+        <div class="sk-topbar">
+          <div class="sk-brand">
+            <span>DiBuggy</span>
+            <span class="sk-badge">EXPRESS</span>
+          </div>
+          <div class="sk-line-light pulse" style="width: 92px; height: 14px;"></div>
+        </div>
+        <div class="sk-driver-box">
+          <div class="sk-avatar pulse"></div>
+          <div class="sk-driver-lines">
+            <div class="sk-line-light pulse" style="width: 72%; height: 15px;"></div>
+            <div class="sk-line-light pulse" style="width: 54%;"></div>
+            <div class="sk-line-light pulse" style="width: 84%; height: 18px; border-radius: 8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sk-body">
+        <div class="sk-section-row">
+          <div class="sk-line-dark pulse" style="width: 150px; height: 17px;"></div>
+          <div class="sk-line-dark pulse" style="width: 105px; height: 22px; border-radius: 20px;"></div>
+        </div>
+
+        <div class="sk-card">
+          <div class="sk-line-dark pulse" style="width: 65%; height: 17px;"></div>
+          <div class="sk-card-bottom">
+            <div class="sk-line-dark pulse" style="width: 96px; height: 24px;"></div>
+            <div class="sk-btn-placeholder pulse"></div>
+          </div>
+        </div>
+
+        <div class="sk-card">
+          <div class="sk-line-dark pulse" style="width: 58%; height: 17px;"></div>
+          <div class="sk-card-bottom">
+            <div class="sk-line-dark pulse" style="width: 96px; height: 24px;"></div>
+            <div class="sk-btn-placeholder pulse"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var removed = false;
+      function removeSkeleton() {
+        if (removed) return;
+        var el = document.getElementById('dibuggy-skeleton');
+        if (el) {
+          removed = true;
+          el.style.opacity = '0';
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 180);
+        }
+      }
+      var observer = new MutationObserver(function () {
+        if (document.querySelector('flutter-view, flt-glass-pane')) {
+          observer.disconnect();
+          removeSkeleton();
+        }
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+      setTimeout(removeSkeleton, 12000);
+    })();
+  </script>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
